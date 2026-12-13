@@ -1,0 +1,69 @@
+[project]
+name = "bankml"
+version = "0.1.0"
+description = "Term-deposit subscription prediction service"
+readme = "README.md"
+authors = [
+    { name = "Mohammad", email = "121092752+alizadehmohammad@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic-settings>=2.16.4",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+bankml = "bankml.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle, pyflakes
+    "I",             # import sorting
+    "B",             # bugbear: likely bugs
+    "UP",            # modern syntax
+    "SIM", "C4",     # simplifications
+    "N",             # naming
+    "PT",            # pytest style
+    "S",             # security (bandit)
+    "T20",           # forbid print(); use logging
+    "RUF",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]   # asserts are the point of tests
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "xgboost.*", "lightgbm.*", "catboost.*", "shap.*", "optuna.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config --cov=bankml --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
