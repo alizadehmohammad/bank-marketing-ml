@@ -15,3 +15,7 @@ class DataValidationError(BankMLError):
 
 class ModelNotFoundError(BankMLError):
     """No trained model artifact could be loaded."""
+
+
+class DataIngestionError(BankMLError):
+    """The dataset could not be downloaded, verified, extracted or read."""

@@ -24,6 +24,21 @@ class Settings(BaseSettings):
     log_json: bool = False
     random_seed: int = Field(default=42, ge=0)
 
+    @property
+    def raw_dir(self) -> Path:
+        """Where downloaded source files live."""
+        return self.data_dir / "raw"
+
+    @property
+    def processed_dir(self) -> Path:
+        """Where cleaned datasets live."""
+        return self.data_dir / "processed"
+
+    @property
+    def clean_data_path(self) -> Path:
+        """The cleaned dataset in Parquet format."""
+        return self.processed_dir / "bank_clean.parquet"
+
 
 @lru_cache
 def get_settings() -> Settings:
