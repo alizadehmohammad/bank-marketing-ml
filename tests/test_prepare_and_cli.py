@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
@@ -54,6 +55,12 @@ def test_parquet_round_trip_preserves_values(raw_csv_path: Path, tmp_path: Path)
 def test_cli_end_to_end(
     tmp_path: Path, raw_df: pd.DataFrame, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+
+    monkeypatch.setattr(
+        ingest,
+        "BANK_MARKETING",
+        replace(ingest.BANK_MARKETING, csv_sha256=None),
+    )
     archive = nested_zip(to_semicolon_csv(raw_df))
     monkeypatch.setattr(ingest, "fetch_bytes", lambda *_a, **_k: archive)
 

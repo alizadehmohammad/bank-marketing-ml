@@ -55,8 +55,10 @@ def test_ensure_raw_data_downloads_once(tmp_path: Path, monkeypatch: pytest.Monk
         return nested_zip("a;b\n1;2\n")
 
     monkeypatch.setattr(ingest, "fetch_bytes", fake_fetch)
-    first = ensure_raw_data(tmp_path, BANK_MARKETING)
-    second = ensure_raw_data(tmp_path, BANK_MARKETING)
+    test_source = replace(BANK_MARKETING, csv_sha256=None)
+
+    first = ensure_raw_data(tmp_path, test_source)
+    second = ensure_raw_data(tmp_path, test_source)
 
     assert first == second == tmp_path / "bank-full.csv"
     assert first.read_text() == "a;b\n1;2\n"

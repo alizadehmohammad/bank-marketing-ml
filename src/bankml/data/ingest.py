@@ -75,10 +75,19 @@ def extract_member(archive: bytes, *, inner_archive: str, member: str) -> bytes:
 
 
 def ensure_raw_data(
-    raw_dir: Path, source: DatasetSource = BANK_MARKETING, *, force: bool = False
+    raw_dir: Path,
+    source: DatasetSource | None = None,
+    *,
+    force: bool = False,
 ) -> Path:
     """Make sure the raw CSV exists in `raw_dir`, downloading it if needed."""
+
+    if source is None:
+        source = BANK_MARKETING
+
+    """Make sure the raw CSV exists in `raw_dir`, downloading it if needed."""
     target = raw_dir / source.member
+
     if target.exists() and not force:
         logger.info("Raw data already present at %s", target)
         return target
