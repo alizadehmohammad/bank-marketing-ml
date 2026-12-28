@@ -20,6 +20,7 @@ class Settings(BaseSettings):
 
     data_dir: Path = Path("data")
     models_dir: Path = Path("models")
+    reports_dir: Path = Path("reports")
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     log_json: bool = False
     random_seed: int = Field(default=42, ge=0)
@@ -33,6 +34,11 @@ class Settings(BaseSettings):
     def processed_dir(self) -> Path:
         """Where cleaned datasets live."""
         return self.data_dir / "processed"
+
+    @property
+    def figures_dir(self) -> Path:
+        """Where EDA and evaluation figures are saved (committed to git)."""
+        return self.reports_dir / "figures"
 
     @property
     def clean_data_path(self) -> Path:
